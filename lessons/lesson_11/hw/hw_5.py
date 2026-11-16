@@ -1,5 +1,7 @@
 
 class InsufficientFundsException(Exception):
+    """Raised when an account does not have enough money."""
+
     def __init__(
         self,
         required_amount: float,
@@ -7,6 +9,7 @@ class InsufficientFundsException(Exception):
         currency: str = "USD",
         transaction_type: str = "withdrawal",
     ) -> None:
+        """Store transaction details and create an error message."""
         self.required_amount = required_amount
         self.current_balance = current_balance
         self.currency = currency
@@ -20,11 +23,14 @@ class InsufficientFundsException(Exception):
 
 
 class BankAccount:
+    """Store a balance and process withdrawals."""
+
     def __init__(
         self,
         balance: float,
         currency: str = "USD",
     ) -> None:
+        """Create an account with a balance and currency."""
         self.balance = balance
         self.currency = currency
 
@@ -33,6 +39,7 @@ class BankAccount:
         amount: float,
         transaction_type: str = "withdrawal",
     ) -> None:
+        """Withdraw an amount or raise an error if it is invalid."""
         if amount <= 0:
             raise ValueError("Transaction amount must be positive")
 

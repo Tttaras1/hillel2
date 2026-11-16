@@ -1,5 +1,6 @@
 
 def calculate_average(file_path: str) -> float | None:
+    """Read numbers from a file and return their average."""
     try:
         with open(file_path, "r", encoding="utf-8") as file:
             numbers = [
@@ -27,6 +28,7 @@ def calculate_average(file_path: str) -> float | None:
 
 
 def main() -> None:
+    """Ask for a file path and print its average."""
     file_path = input("Enter file path: ")
 
     average = calculate_average(file_path)

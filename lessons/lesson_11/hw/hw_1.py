@@ -4,10 +4,12 @@ from math import isfinite
 
 
 class UnknownOperationError(Exception):
-    pass
+    """Raised when the calculator receives an unsupported operation."""
 
 
 class OperationType(Enum):
+    """Supported calculator operations."""
+
     ADD = "+"
     SUBTRACT = "-"
     MULTIPLY = "*"
@@ -19,6 +21,7 @@ def perform_calculation(
     right_operand: float,
     command: OperationType,
 ) -> float:
+    """Calculate and return the result of one operation."""
     match command:
         case OperationType.ADD:
             result = left_operand + right_operand
@@ -38,6 +41,7 @@ def perform_calculation(
 
 
 def main() -> None:
+    """Run the calculator input loop."""
     while True:
         try:
             left_operand = float(input("Enter first number: "))

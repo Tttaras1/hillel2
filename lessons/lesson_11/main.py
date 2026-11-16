@@ -1,23 +1,33 @@
 class InsufficientFundsError(Exception):
+    """Raised when a transfer exceeds the available balance."""
 
-    def __init__(self, message):
+    def __init__(self, message: str) -> None:
+        """Create the error with a message."""
         self._message = message
 
-    def __str__(self):
+    def __str__(self) -> str:
+        """Return the error message."""
         return f"Insufficient fund error - {self._message}"
 
 
 class InvalidAccountError(Exception):
-    def __init__(self, message):
+    """Raised when a recipient account number is invalid."""
+
+    def __init__(self, message: str) -> None:
+        """Create the error with a message."""
         self._message = message
 
-    def __str__(self):
+    def __str__(self) -> str:
+        """Return the error message."""
         return f"Account error - {self._message}"
 
 
 def transfer_funds(
-    sender_balance: float, recipient_account: str | float, amount: float
-):
+    sender_balance: float,
+    recipient_account: str | int,
+    amount: float | int | str,
+) -> None:
+    """Validate a transfer and check the sender's remaining balance."""
     if isinstance(recipient_account, str) and not recipient_account.isdigit():
         raise InvalidAccountError("Acctount number should contain digits only")
 

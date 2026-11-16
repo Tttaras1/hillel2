@@ -1,14 +1,19 @@
 
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
 
 
 class InsufficientResourcesException(Exception):
+    """Raised when an action needs more resources than a player has."""
+
     def __init__(
         self,
         required_resource: str,
         required_amount: int,
         current_amount: int,
     ) -> None:
+        """Store the resource and amount information."""
         self.required_resource = required_resource
         self.required_amount = required_amount
         self.current_amount = current_amount
@@ -20,19 +25,27 @@ class InsufficientResourcesException(Exception):
 
 
 class GameAction(ABC):
-    def __init__(self, name: str):
+    """Base class for actions that use player resources."""
+
+    def __init__(self, name: str) -> None:
+        """Create an action with a display name."""
         self.name = name
 
     @abstractmethod
     def drain_resources(self, player: Player) -> None:
-        pass
+        """Use the resources needed to perform the action."""
+        raise NotImplementedError
 
 
 class JumpAction(GameAction):
-    def __init__(self):
+    """An action that consumes stamina."""
+
+    def __init__(self) -> None:
+        """Create a jump action."""
         super().__init__("Jump")
 
     def drain_resources(self, player: Player) -> None:
+        """Consume stamina or raise an error if there is not enough."""
         required_stamina = 10
         current_stamina = player.resources["stamina"]
 
@@ -47,14 +60,17 @@ class JumpAction(GameAction):
 
 
 class Player:
+    """Store player resources and perform game actions."""
+
     def __init__(
         self,
         gold: int,
         stamina: int,
         health: int,
         experience: int,
-    ):
-        self.resources = {
+    ) -> None:
+        """Create a player with the given resource amounts."""
+        self.resources: dict[str, int] = {
             "gold": gold,
             "stamina": stamina,
             "health": health,
@@ -62,6 +78,7 @@ class Player:
         }
 
     def perform_action(self, action: GameAction) -> None:
+        """Perform an action and print its result."""
         try:
             action.drain_resources(self)
             print(f"{action.name} completed successfully!")

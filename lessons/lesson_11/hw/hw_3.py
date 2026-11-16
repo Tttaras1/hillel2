@@ -2,18 +2,24 @@ from enum import Enum
 
 
 class EventType(Enum):
+    """Types of events that can happen in the game."""
+
     DEATH = "death"
     LEVEL_UP = "levelUp"
     EXPIRIENCE_GAIN = "experience_gained"
 
 
 class GameEventException(Exception):
-    def __init__(self, event_type: EventType, details):
+    """Store the type and details of a game event."""
+
+    def __init__(self, event_type: EventType, details: dict[str, int | str]) -> None:
+        """Create an event exception with its details."""
         self.event_type = event_type
         self.details = details
 
 
 def level_up(level: int, experience: int) -> None:
+    """Raise an event for a player level-up."""
     raise GameEventException(
         event_type=EventType.LEVEL_UP,
         details={
@@ -24,6 +30,7 @@ def level_up(level: int, experience: int) -> None:
 
 
 def player_died(cause: str) -> None:
+    """Raise an event for a player death."""
     raise GameEventException(
         event_type=EventType.DEATH,
         details={
@@ -34,6 +41,7 @@ def player_died(cause: str) -> None:
 
 
 def handle_game_event(event: GameEventException) -> None:
+    """Print a message describing a game event."""
     match event.event_type:
         case EventType.DEATH:
             print("Character died!")
