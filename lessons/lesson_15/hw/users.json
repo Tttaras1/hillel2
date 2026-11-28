@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Alex Morgan",
+    "username": "alexm",
+    "email": "alex.morgan@example.com",
+    "is_active": true
+  },
+  {
+    "id": 2,
+    "name": "Jamie Lee",
+    "username": "jamiel",
+    "email": "jamie.lee@example.com",
+    "is_active": true
+  },
+  {
+    "id": 3,
+    "name": "Taylor Kim",
+    "username": "taylork",
+    "email": "taylor.kim@example.com",
+    "is_active": false
+  }
+]

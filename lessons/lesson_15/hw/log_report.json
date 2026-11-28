@@ -1,0 +1,12 @@
+{
+  "total_lines": 6,
+  "counts": {
+    "info": 2,
+    "warning": 1,
+    "error": 1
+  },
+  "most_frequent_messages": {
+    "INFO: Application started": 2,
+    "Service health check passed": 2
+  }
+}

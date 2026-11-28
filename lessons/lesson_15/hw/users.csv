@@ -1,0 +1,4 @@
+id,name,username,email,is_active
+1,Alex Morgan,alexm,alex.morgan@example.com,True
+2,Jamie Lee,jamiel,jamie.lee@example.com,True
+3,Taylor Kim,taylork,taylor.kim@example.com,False

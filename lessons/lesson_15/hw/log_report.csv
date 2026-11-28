@@ -1,0 +1,7 @@
+type,name,count
+total,lines,6
+level,info,2
+level,warning,1
+level,error,1
+message,INFO: Application started,2
+message,Service health check passed,2
