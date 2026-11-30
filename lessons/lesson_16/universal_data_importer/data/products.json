@@ -1,0 +1,20 @@
+[
+  {
+    "product_id": 1,
+    "name": "Wireless Mouse",
+    "price": 24.99,
+    "category": "Electronics"
+  },
+  {
+    "product_id": 2,
+    "name": "Notebook",
+    "price": 3.50,
+    "category": "Stationery"
+  },
+  {
+    "product_id": 3,
+    "name": "Coffee Mug",
+    "price": 12.00,
+    "category": "Kitchen"
+  }
+]

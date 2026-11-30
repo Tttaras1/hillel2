@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<products>
+  <product>
+    <product_id>1</product_id>
+    <name>Wireless Mouse</name>
+    <price>24.99</price>
+    <category>Electronics</category>
+  </product>
+  <product>
+    <product_id>2</product_id>
+    <name>Notebook</name>
+    <price>3.50</price>
+    <category>Stationery</category>
+  </product>
+  <product>
+    <product_id>3</product_id>
+    <name>Coffee Mug</name>
+    <price>12.00</price>
+    <category>Kitchen</category>
+  </product>
+</products>
