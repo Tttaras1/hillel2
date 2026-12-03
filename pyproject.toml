@@ -7,7 +7,10 @@ authors = [
     { name = "Taras Sytnyk", email = "t.sytnyk@andersenlab.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "fastapi[standard,standart]>=0.165.1",
+    "sqlalchemy>=2.1.9",
+]
 
 [dependency-groups]
 dev = [
@@ -16,9 +19,10 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-# lets tests `import main` from the project root
+testpaths = ["lessons"]
+# Lets tests import submission packages from the project root
 pythonpath = ["."]
+python_files = ["test_*.py", "*_test.py", "*_tests.py"]
 
 [tool.ruff]
 line-length = 100
