@@ -21,5 +21,8 @@ if module_parts[-1] == "__init__":
 if not module_parts:
     raise SystemExit("Cannot run the workspace root as a Python module")
 
+# Keep project imports working while preserving the direct-script behavior of
+# examples that import sibling files by their top-level names.
 sys.path.insert(0, str(workspace))
+sys.path.insert(0, str(script.parent))
 runpy.run_module(".".join(module_parts), run_name="__main__", alter_sys=True)

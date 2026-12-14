@@ -2,6 +2,14 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "Run lesson 20 app",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "lessons.lesson_20.tracker.main",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
       "name": "Run current Python file as module",
       "type": "debugpy",
       "request": "launch",
@@ -14,6 +22,17 @@
       "purpose": [
         "debug-in-terminal"
       ]
+    },
+    {
+      "name": "Run current Python file as module (Run and Debug)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/.vscode/run_as_module.py",
+      "args": [
+        "${file}"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
     }
   ]
 }

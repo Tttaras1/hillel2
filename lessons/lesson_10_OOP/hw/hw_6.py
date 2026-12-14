@@ -3,7 +3,7 @@ import re
 from abc import ABC, abstractmethod
 from typing import Any
 
-
+# DESCRIPTOR
 class ValidatedAttribute:
     """Validate a value before storing it."""
 

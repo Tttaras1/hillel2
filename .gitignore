@@ -18,3 +18,7 @@ dist/
 
 # JetBrains IDE settings
 .idea/
+
+# Coverage data and local HTML report
+.coverage
+htmlcov/
