@@ -1,11 +1,11 @@
 CREATE TABLE IF NOT EXISTS categories (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENTб,
     name TEXT NOT NULL,
     type TEXT NOT NULL CHECK(type IN ('income', 'expense'))
 );
 
 CREATE TABLE IF NOT EXISTS transactions (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENTб,
     category_id INTEGER NOT NULL,
     account_id INTEGER NOT NULL,
     amount INTEGER NOT NULL CHECK (amount > 0),
@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS transactions (
 );
 
 CREATE TABLE IF NOT EXISTS accounts (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENTб,
     name TEXT NOT NULL,
     currency TEXT NOT NULL,
     initial_balance INTEGER NOT NULL DEFAULT 0 CHECK (initial_balance >= 0)
