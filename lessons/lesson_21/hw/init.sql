@@ -1,0 +1,34 @@
+CREATE TABLE IF NOT EXISTS authors (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    birth_date DATE NOT NULL
+)
+
+CREATE TABLE IF NOT EXISTS books (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    author_id INTEGER,
+    title VARCHAR(200) NOT NULL,
+    isbn VARCHAR(20) UNIQUE,
+    publication_year INTEGER CHECK (publication_year > 1500),
+    price NUMERIC(10,2) CHECK (price > 0),
+    FOREIGN KEY (author_id) REFERENCES authors(id)
+)
+
+CREATE TABLE IF NOT EXISTS readers (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(150) UNIQUE,
+    registered_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+)
+
+CREATE TABLE IF NOT EXISTS borrowings (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    book_id INTEGER,
+    reader_id INTEGER,
+    borrowed_at DATE NOT NULL,
+    returned_at DATE DEFAULT NULL,
+    FOREIGN KEY (book_id) REFERENCES books(id),
+    FOREIGN KEY (reader_id) REFERENCES reader(id)
+)
